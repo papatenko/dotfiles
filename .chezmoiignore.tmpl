@@ -18,6 +18,9 @@ docs/
 .claude/skills/*
 .codex/skills/*
 .config/opencode/skills/*
+# Its modify script is extensionless (shebang only), which Windows can't run;
+# a .py rename would break chezmoi < 2.71 on Fedora, so skip it here instead.
+.codex/config.toml
 # Bash scripts have no interpreter on native Windows.
 add-playwright-mcp.sh
 claude-team.sh
