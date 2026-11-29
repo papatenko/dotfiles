@@ -1,0 +1,64 @@
+{
+  "mcpServers": {
+    "notebooklm": {
+      "args": [
+        "-y",
+        "notebooklm-mcp@latest"
+      ],
+      "command": "npx",
+      "disabled": false
+    },
+    "playwright": {
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "command": "npx",
+      "disabled": false
+    },
+    "browse": {
+      "command": "/home/jkondratenko/.local/bin/browse",
+      "args": [
+        "mcp"
+      ]
+    },
+    "hister": {
+      "serverUrl": "http://192.168.0.200:4433/mcp"
+    },
+    "pressable": {
+      "serverUrl": "https://mcp.pressable.com/mcp"
+    },
+    "n8n": {
+      "serverUrl": "https://n8n.papatenko.org/mcp-server/http"
+    },
+    "openwebui-kb": {
+      "command": "/home/jkondratenko/.local/bin/openwebui-kb-mcp"
+    },
+    "browser-harness": {
+      "command": "browser-harness-mcp",
+      "env": {
+        "BU_NAME": "brave"
+      }
+    },
+    "serena": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "serena-agent",
+        "serena",
+        "start-mcp-server",
+        "--project-from-cwd",
+        "--context",
+        "ide-assistant",
+        "--open-web-dashboard",
+        "False"
+      ]
+    },
+    "openviking": {
+      "command": "node",
+      "args": [
+        "/home/jkondratenko/.openviking/opencode-mcp-proxy/openviking/servers/mcp-proxy.mjs"
+      ]
+    }
+  }
+}

@@ -64,3 +64,8 @@ OneDrive/
 .claude/hooks
 .config/opencode/AGENTS.md
 {{ end }}
+{{ if ne .chezmoi.hostname "framework" }}
+# Fedora-only: Gemini config hard-codes framework paths; cursor theme is for its KDE desktop.
+.gemini/
+.icons/
+{{ end }}

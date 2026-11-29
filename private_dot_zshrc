@@ -171,5 +171,21 @@ codex() {
   command codex "$@"
 }
 
+# Start Claude Code in Auto mode when launched from the Obsidian vault.
+claude() {
+    local vault="$HOME/Nextcloud/Apps/Obsidian"
+    local arg
+    for arg in "$@"; do
+        case "$arg" in
+            --permission-mode|--permission-mode=*) command claude "$@"; return ;;
+        esac
+    done
+    if [[ "${PWD:A}" == "${vault:A}" || "${PWD:A}" == "${vault:A}/"* ]]; then
+        command claude --permission-mode auto "$@"
+    else
+        command claude "$@"
+    fi
+}
+
 # Load highlighting after integrations that register line-editor widgets.
 zinit light zsh-users/zsh-syntax-highlighting
