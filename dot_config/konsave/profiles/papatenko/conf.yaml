@@ -40,7 +40,6 @@ save:
             - gtk-3.0
             - gtk-4.0
             - kate
-            - Kvantum
             - latte
             - dolphinrc
             - katerc

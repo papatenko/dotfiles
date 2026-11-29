@@ -47,12 +47,13 @@ bindkey "^[[A" history-search-backward
 bindkey '^[[B' history-search-forward
 
 ### Shell Integrations
-if fzf --zsh >/dev/null 2>&1; then
-  eval "$(fzf --zsh)"
+if fzf_init="$(fzf --zsh 2>/dev/null)"; then
+  eval "$fzf_init"
 else
   [ -f /usr/share/doc/fzf/examples/key-bindings.zsh ] && source /usr/share/doc/fzf/examples/key-bindings.zsh
   [ -f /usr/share/doc/fzf/examples/completion.zsh ] && source /usr/share/doc/fzf/examples/completion.zsh
 fi
+unset fzf_init
 zinit light Aloxaf/fzf-tab
 zinit light zsh-users/zsh-autosuggestions
 

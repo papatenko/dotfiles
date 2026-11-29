@@ -546,5 +546,5 @@ BorderSize=Normal
 BorderSizeAuto=false
 ButtonsOnLeft=MFSE
 ButtonsOnRight=HIAX
-library=org.kde.klassy
-theme=Klassy
+library=org.kde.breeze
+theme=Breeze

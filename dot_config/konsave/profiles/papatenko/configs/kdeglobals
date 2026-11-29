@@ -165,7 +165,7 @@ LookAndFeelPackage=org.kde.breezedark.desktop
 ShowDeleteCommand=false
 contrast=4
 frameContrast=0.2
-widgetStyle=Klassy
+widgetStyle=Breeze
 
 [KFileDialog Settings]
 Allow Expansion=false

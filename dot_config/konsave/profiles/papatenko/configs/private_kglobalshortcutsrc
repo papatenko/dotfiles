@@ -364,8 +364,8 @@ switch to next activity=none,none,Switch to Next Activity
 switch to previous activity=none,none,Switch to Previous Activity
 toggle do not disturb=none,none,Toggle do not disturb
 
-[services][kitty.desktop]
-_launch=Meta+Return
+[services][ipad-display.desktop]
+_launch=Meta+Shift+I
 
 [services][org.kde.konsole.desktop]
 _launch=none
