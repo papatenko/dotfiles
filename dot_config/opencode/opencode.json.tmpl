@@ -1,5 +1,5 @@
 {{- $win := eq .chezmoi.os "windows" -}}
-{{- $fw := eq .chezmoi.hostname "jkondratenko" -}}
+{{- $fw := or (eq .chezmoi.hostname "framework") (eq .chezmoi.hostname "jkondratenko") -}}
 {{- /* JSON-escaped native path for Windows-only commands (C:\\Users\\...) */ -}}
 {{- $home := .chezmoi.homeDir -}}
 {{- if $win }}{{ $home = replace "/" "\\\\" .chezmoi.homeDir }}{{ end -}}
