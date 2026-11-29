@@ -13,10 +13,7 @@ autoload -Uz _zinit
 
 ### Plugins
 zinit ice depth=1
-zinit light zsh-users/zsh-syntax-highlighting
 zinit light zsh-users/zsh-completions
-zinit light zsh-users/zsh-autosuggestions
-zinit light Aloxaf/fzf-tab
 # zinit snippet OMZP::dirhistory
 
 # Load Completions
@@ -56,6 +53,9 @@ else
   [ -f /usr/share/doc/fzf/examples/key-bindings.zsh ] && source /usr/share/doc/fzf/examples/key-bindings.zsh
   [ -f /usr/share/doc/fzf/examples/completion.zsh ] && source /usr/share/doc/fzf/examples/completion.zsh
 fi
+zinit light Aloxaf/fzf-tab
+zinit light zsh-users/zsh-autosuggestions
+
 eval "$(starship init zsh)"
 
 command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
@@ -102,9 +102,15 @@ export PATH="$HOME/.cargo/bin:$PATH"
 
 alias brain="$HOME/Nextcloud/Brain/.kitty-session.sh"
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+if command -v fnm &>/dev/null; then
+  eval "$(fnm env --use-on-cd --shell zsh --resolve-engines=false)"
+elif [[ -s "$HOME/.nvm/nvm.sh" ]]; then
+  export NVM_DIR="$HOME/.nvm"
+  NVM_LAZY_LOAD=true
+  NVM_COMPLETION=true
+  zinit ice ver"745291dcf20686ec421935f1c3f8f3a2918dd106"
+  zinit light lukechilds/zsh-nvm
+fi
 
 # Composio CLI
 if [ -d "$HOME/.composio" ]; then
@@ -163,3 +169,6 @@ codex() {
   fi
   command codex "$@"
 }
+
+# Load highlighting after integrations that register line-editor widgets.
+zinit light zsh-users/zsh-syntax-highlighting
