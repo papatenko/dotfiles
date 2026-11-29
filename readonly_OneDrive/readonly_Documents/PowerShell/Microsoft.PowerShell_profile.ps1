@@ -25,14 +25,36 @@ if ((Test-Path "$gitBashDir\bash.exe") -and ($env:PATH -notlike "$gitBashDir;*")
     $env:PATH = "$gitBashDir;$env:PATH"
 }
 
-#f45873b3-b655-43a6-b217-97c00aa0db58 PowerToys CommandNotFound module
-
-Import-Module -Name Microsoft.WinGet.CommandNotFound
-#f45873b3-b655-43a6-b217-97c00aa0db58
-
-if (Get-Command starship -ErrorAction SilentlyContinue) {
-    Invoke-Expression (&starship init powershell)
+# Each `<tool> init` spawns a process (starship spawns two), which costs
+# ~100ms+ each warm and far more on a cold start (disk + Defender scan).
+# Cache the generated script and only regenerate when the tool's exe changes.
+# Returns the cache path; dot-source it at script scope so definitions stick.
+function Get-InitCache([string]$Name, [scriptblock]$Generate) {
+    $exe = Get-Command $Name -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $exe) { return }
+    $dir = Join-Path $env:LOCALAPPDATA 'pwsh-init-cache'
+    $cache = Join-Path $dir "$Name.ps1"
+    if (-not (Test-Path $cache) -or (Get-Item $cache).LastWriteTime -lt (Get-Item $exe.Source).LastWriteTime) {
+        New-Item -ItemType Directory -Force $dir | Out-Null
+        & $Generate | Out-String | Set-Content $cache
+    }
+    $cache
 }
+
+# CommandNotFound (PowerToys) only matters after a typo, and PSFzf only on its
+# chords, so import both once the prompt is idle instead of blocking startup.
+# -Global is required: event actions otherwise import into their own scope.
+$null = Register-EngineEvent -SourceIdentifier PowerShell.OnIdle -MaxTriggerCount 1 -Action {
+    Import-Module -Name Microsoft.WinGet.CommandNotFound -Global
+    if (Get-Command fzf -ErrorAction SilentlyContinue) {
+        Import-Module PSFzf -Global -ErrorAction SilentlyContinue
+        if (Get-Command Set-PsFzfOption -ErrorAction SilentlyContinue) {
+            Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
+        }
+    }
+}
+
+if ($c = Get-InitCache starship { starship init powershell --print-full-init }) { . $c }
 
 # ListView's popup needs the terminal to answer cursor-position queries (ESC[6n);
 # Herdr's PTY doesn't, so the dropdown silently fails to render there. Fall back
@@ -45,19 +67,10 @@ if ($Host.UI.SupportsVirtualTerminal -and -not [Console]::IsOutputRedirected) {
 }
 
 ### Shell integrations (ported from dot_zshrc)
-if (Get-Command zoxide -ErrorAction SilentlyContinue) {
-    Invoke-Expression (& { (zoxide init powershell --cmd cd | Out-String) })
-}
-if (Get-Command direnv -ErrorAction SilentlyContinue) {
-    Invoke-Expression (& { (direnv hook pwsh | Out-String) })
-}
-if (Get-Command atuin -ErrorAction SilentlyContinue) {
-    Invoke-Expression (& { (atuin init powershell | Out-String) })
-}
-if ((Get-Command fzf -ErrorAction SilentlyContinue) -and (Get-Module -ListAvailable PSFzf)) {
-    Import-Module PSFzf
-    Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
-}
+if ($c = Get-InitCache zoxide { zoxide init powershell --cmd cd }) { . $c }
+if ($c = Get-InitCache direnv { direnv hook pwsh }) { . $c }
+if ($c = Get-InitCache atuin { atuin init powershell }) { . $c }
+# PSFzf is imported on idle (see the OnIdle handler above).
 
 ### Replacements (eza)
 if (Get-Command eza -ErrorAction SilentlyContinue) {
