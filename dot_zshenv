@@ -13,3 +13,6 @@ export PATH="$HOME/.local/bin:$HOME/bin:$HOME/.opencode/bin:/usr/local/cuda-12.3
 
 # Ollama cuda support
 export LD_LIBRARY_PATH="/usr/local/cuda-12.3/lib64:$LD_LIBRARY_PATH"
+
+# Let .zshrc initialize completions after plugins are loaded.
+skip_global_compinit=1
