@@ -39,6 +39,8 @@ libreoffice-icon-theme.sh
 .config/zshrc.d/
 {{ else }}
 AppData/
+# WSL VM settings are read from the Windows profile only.
+.wslconfig
 {{ end }}
 {{ if or (ne .chezmoi.os "linux") (not (contains "microsoft" (lower .chezmoi.kernel.osrelease))) }}
 .config/systemd/user/browser-harness-cdp-relay.service

@@ -1,0 +1,24 @@
+{{- if and (eq .chezmoi.os "linux") (contains "microsoft" (lower .chezmoi.kernel.osrelease)) -}}
+#!/bin/bash
+# /etc/wsl.conf lives outside $HOME, so chezmoi can't manage it as a target;
+# install it with sudo instead (only when it differs, so no prompt otherwise).
+# Takes effect after `wsl.exe --shutdown` from Windows.
+set -euo pipefail
+
+desired=$(cat <<'CONF'
+[boot]
+systemd=true
+
+[user]
+default={{ .chezmoi.username }}
+
+[interop]
+appendWindowsPath=false
+CONF
+)
+
+if [[ "$(cat /etc/wsl.conf 2>/dev/null)" != "$desired" ]]; then
+  printf '%s\n' "$desired" | sudo tee /etc/wsl.conf >/dev/null
+  echo "Updated /etc/wsl.conf; run 'wsl.exe --shutdown' to apply"
+fi
+{{ end -}}
