@@ -12,12 +12,12 @@
     "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "60"
   },
   "permissions": {
-    "defaultMode": "plan",
+    "defaultMode": "{{ if eq .chezmoi.hostname "hermes" }}plan{{ else }}auto{{ end }}",
     "additionalDirectories": [
       "{{ .chezmoi.homeDir }}/{{ if eq .chezmoi.os "windows" }}Nextcloud2{{ else }}Nextcloud{{ end }}/Apps/Obsidian"
     ]
   },
-  "model": "{{ if eq .chezmoi.hostname "hermes" }}haiku{{ else if eq .chezmoi.hostname "jkondratenko" }}opus{{ else }}sonnet{{ end }}",
+  "model": "{{ if eq .chezmoi.hostname "hermes" }}haiku{{ else }}opus{{ end }}",
   "preferredNotifChannel": "terminal_bell",
   "hooks": {
 {{ if ne .chezmoi.hostname "hermes" }}    "SessionStart": [
@@ -65,7 +65,7 @@
     ]
   },
   "enabledPlugins": {
-    "composio@composio": false,
+    "composio@composio": {{ if eq .chezmoi.hostname "hermes" }}false{{ else }}true{{ end }},
     "warp@claude-code-warp": true,
     "openviking-memory@openviking": true,
     "oh-my-claudecode@omc": false
@@ -159,7 +159,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": {{ if eq .chezmoi.os "windows" }}"bash -c 'p=$(ls -d \"$HOME\"/.claude/plugins/cache/openviking/openviking-memory/*/scripts/statusline.mjs 2>/dev/null | sort -V | tail -1); [ -n \"$p\" ] && exec node \"$p\"; exit 0'"{{ else }}"node ${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hud/omc-hud.mjs"{{ end }}
+    "command": "node ${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hud/omc-hud.mjs"
   }{{ if ne .chezmoi.hostname "hermes" }},
   "voiceEnabled": true,
   "voice": {
