@@ -47,7 +47,7 @@ OneDrive/
 {{ if or (ne .chezmoi.os "linux") (not (contains "microsoft" (lower .chezmoi.kernel.osrelease))) }}
 .config/systemd/user/browser-harness-cdp-relay.service
 {{ end }}
-{{ if not (or (eq .chezmoi.hostname "jkondratenko") (and (eq .chezmoi.os "linux") (contains "microsoft" (lower .chezmoi.kernel.osrelease)))) }}
+{{ if not (or (eq .chezmoi.hostname "framework") (and (eq .chezmoi.os "linux") (contains "microsoft" (lower .chezmoi.kernel.osrelease)))) }}
 .config/chromium-browser/
 {{ end }}
 {{ if eq .chezmoi.hostname "hermes" }}
