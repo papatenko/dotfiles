@@ -12,6 +12,28 @@ docs/
 .tmux/
 .glzr/
 .config/nvim-custom/nvim/lua/user
+# Skill links are directory junctions on Windows, which chezmoi cannot read
+# ("unsupported file type"); they are maintained outside chezmoi here.
+.agents/skills/*
+.claude/skills/*
+.codex/skills/*
+.config/opencode/skills/*
+# Bash scripts have no interpreter on native Windows.
+add-playwright-mcp.sh
+claude-team.sh
+install-browser-harness.sh
+libreoffice-icon-theme.sh
+# Linux desktop configs with no Windows counterpart.
+.config/Thunar/
+.config/fcitx5/
+.config/foot/
+.config/fuzzel/
+.config/htop/
+.config/matugen/
+.config/qt5ct/
+.config/qt6ct/
+.config/systemd/
+.config/zshrc.d/
 {{ else }}
 AppData/
 {{ end }}

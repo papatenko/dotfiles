@@ -23,7 +23,7 @@ def portable_home(value):
         return {key: portable_home(item) for key, item in value.items()}
     return value
 
-current = portable_home(current)
+{{ if ne .chezmoi.os "windows" }}current = portable_home(current){{ end }}
 
 servers = current.get("mcpServers")
 if isinstance(servers, dict):
