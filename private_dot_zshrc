@@ -88,6 +88,22 @@ if (( $+functions[br] )); then
   }
 fi
 
+# y opens yazi (`y wal` takes zoxide keywords); quitting leaves the shell in the last folder.
+y() {
+  if (( $# )) && [[ $1 != -* && ! -e $1 ]]; then
+    local dir
+    dir=$(zoxide query --exclude "$PWD" -- "$@") || return
+    cd -- "$dir" || return
+    set --
+  fi
+  local tmp cwd
+  tmp=$(mktemp -t yazi-cwd.XXXXXX) || return
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [[ -n $cwd && $cwd != $PWD && -d $cwd ]] && cd -- "$cwd"
+  command rm -f -- "$tmp"
+}
+
 # zoxide last: it wraps `cd`, and it warns if anything else initializes after it.
 eval "$(zoxide init --cmd cd zsh)"
 
