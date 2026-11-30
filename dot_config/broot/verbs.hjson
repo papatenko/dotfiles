@@ -9,37 +9,6 @@
 
 verbs: [
 
-    // Vim motions (command mode: Esc toggles it, / or space returns to typing)
-    { key: "j", execution: ":line_down" }
-    { key: "k", execution: ":line_up" }
-    { key: "h", execution: ":parent" }
-    { key: "l", execution: ":focus" }
-    { key: "ctrl-j", execution: ":line_down" }
-    { key: "ctrl-k", execution: ":line_up" }
-    { key: "ctrl-d", execution: ":page_down" }
-    { key: "ctrl-u", execution: ":page_up" }
-
-    // Enter edits text files in $EDITOR
-    {
-        key: enter
-        apply_to: text_file
-        execution: "$EDITOR +{line} {file}"
-        leave_broot: false
-    }
-
-    // Show the selection in Nautilus
-    {
-        invocation: files
-        key: ctrl-o
-        execution: "setsid -f nautilus --select {file}"
-        leave_broot: false
-    }
-
-    // Quick jumps: type :nc, :school or :dots
-    { invocation: "nc", execution: ":focus ~/Nextcloud" }
-    { invocation: "school", execution: ":focus ~/Nextcloud/Projects/code/school" }
-    { invocation: "dots", execution: ":focus ~/.config" }
-
     # You should customize this standard opening of text files.
     # If you edit text files in your terminal (vi, emacs, helix, eg.), then
     #  you'll find it convenient to change the 'key' from 'ctrl-e' to 'enter'.

@@ -228,20 +228,6 @@ lines_after_match_in_preview: 1
 # Below are two examples that you may uncomment and adapt:
 #
 preview_transformers: [
-    // Shrink large pictures first: full-size 4K data did not render
-    {
-        input_extensions: [ "png", "jpg", "jpeg", "webp", "bmp", "tif", "tiff" ]
-        output_extension: png
-        mode: image
-        command: [ "magick", "{input-path}", "-auto-orient", "-resize", "1600x1600>", "{output-path}" ]
-    }
-    // PDF first page as an image (poppler-utils)
-    {
-        input_extensions: [ "pdf" ]
-        output_extension: png
-        mode: image
-        command: [ "pdftocairo", "-png", "-singlefile", "-r", "80", "{input-path}", "-" ]
-    }
     // # Use mutool to render any PDF file as an image
     // # In this example we use placeholders for the input and output files
     // {
