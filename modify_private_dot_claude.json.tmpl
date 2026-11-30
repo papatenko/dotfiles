@@ -32,6 +32,15 @@ if isinstance(servers, dict):
 else:
     servers = {}
 
+{{ if and (eq .chezmoi.os "linux") (ne .chezmoi.hostname "hermes") }}
+servers.setdefault("coolify", {
+    "type": "stdio",
+    "command": "/bin/bash",
+    "args": [os.path.join(home, ".config/opencode/coolify-mcp.sh")],
+    "env": {"COOLIFY_BASE_URL": "https://coolify.papatenko.org"},
+})
+{{ end }}
+
 # Claude Code does not expand a literal "$HOME" in stdio MCP launch fields
 # (ENOENT on spawn), so keep real per-machine paths there.
 def expand_home(value):

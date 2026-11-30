@@ -1,4 +1,5 @@
 .docker/*/.env
+.config/opencode/coolify-bws.cred
 docs/
 {{ if eq .chezmoi.hostname "DESKTOP-17L7TR0" }}
 .config/konsave/
@@ -21,7 +22,9 @@ docs/
 # Its modify script is extensionless (shebang only), which Windows can't run;
 # a .py rename would break chezmoi < 2.71 on Fedora, so skip it here instead.
 .codex/config.toml
+.claude.json
 # Bash scripts have no interpreter on native Windows.
+.config/opencode/coolify-mcp.sh
 add-playwright-mcp.sh
 claude-team.sh
 install-browser-harness.sh
@@ -63,6 +66,7 @@ OneDrive/
 .claude.json
 .claude/hooks
 .config/opencode/AGENTS.md
+.config/opencode/coolify-mcp.sh
 {{ end }}
 {{ if ne .chezmoi.hostname "framework" }}
 # Fedora-only: Gemini config hard-codes framework paths; cursor theme is for its KDE desktop.

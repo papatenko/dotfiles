@@ -7,6 +7,7 @@
 # or any other existing content in the file.
 import re
 import sys
+import json
 
 try:
     import tomllib
@@ -87,6 +88,16 @@ if "hister" not in current.get("mcp_servers", {}):
         "[mcp_servers.hister]\n"
         'url = "http://192.168.0.200:4433/mcp"\n'
     )
+{{ if and (eq .chezmoi.os "linux") (ne .chezmoi.hostname "hermes") }}
+if "coolify" not in current.get("mcp_servers", {}):
+    launcher = json.dumps({{ printf "%s/.config/opencode/coolify-mcp.sh" .chezmoi.homeDir | toJson }})
+    blocks.append(
+        "[mcp_servers.coolify]\n"
+        'command = "/bin/bash"\n'
+        f"args = [{launcher}]\n"
+        'env = { COOLIFY_BASE_URL = "https://coolify.papatenko.org" }\n'
+    )
+{{ end }}
 output = current_text
 {{ if and (ne .chezmoi.os "windows") (ne .chezmoi.hostname "hermes") }}
 # Own daemon name so a Browser Lab BU_CDP_URL session on "default" can't hijack it.

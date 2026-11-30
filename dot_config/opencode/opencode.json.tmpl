@@ -126,10 +126,10 @@
 {{- if not $win }},
       "coolify": {
         "type": "local",
-        "command": ["npx", "-y", "@masonator/coolify-mcp@latest"],
+        "command": ["/bin/bash", "{{ $home }}/.config/opencode/coolify-mcp.sh"],
+        "protocol": "legacy",
         "environment": {
-          "COOLIFY_ACCESS_TOKEN": "{env:COOLIFY_ACCESS_TOKEN}",
-          "COOLIFY_BASE_URL": "http://192.168.0.201:8000"
+          "COOLIFY_BASE_URL": "https://coolify.papatenko.org"
         }
       }
 {{- end }}
