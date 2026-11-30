@@ -64,6 +64,9 @@ command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
 # atuin owns ^r; keep up/down as plain prefix-search (see bindkey block above)
 command -v atuin &>/dev/null && eval "$(atuin init zsh --disable-up-arrow)"
 
+# broot's `br` launcher (keeps the shell in the folder you picked)
+[[ -f ~/.config/broot/launcher/bash/br ]] && source ~/.config/broot/launcher/bash/br
+
 # zoxide last: it wraps `cd`, and it warns if anything else initializes after it.
 eval "$(zoxide init --cmd cd zsh)"
 
