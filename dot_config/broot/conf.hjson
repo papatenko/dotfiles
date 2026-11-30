@@ -291,7 +291,8 @@ imports: [
         # (un)comment to choose your preferred skin
         //file: skins/dark-blue.hjson
         //file: skins/catppuccin-macchiato.hjson
-        file: skins/catppuccin-mocha.hjson
+        //file: skins/catppuccin-mocha.hjson
+        file: skins/moonfly.hjson
         //file: skins/dark-gruvbox.hjson
         //file: skins/dark-orange.hjson
         //file: skins/solarized-dark.hjson

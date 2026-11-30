@@ -1,0 +1,81 @@
+// Moonfly, matching the Ghostty/kitty theme
+// Palette: https://github.com/bluz71/vim-moonfly-colors
+// Layout adapted from broot's catppuccin-mocha skin
+
+skin: {
+    input: rgb(189, 189, 189) none
+    selected_line: none rgb(50, 52, 55) 
+    default: rgb(189, 189, 189) none
+    tree: rgb(99, 99, 99) none
+    parent: rgb(116, 178, 255) none
+    file: none none
+    perm__: rgb(178, 178, 178) none
+    perm_r: rgb(222, 147, 95) none
+    perm_w: rgb(255, 81, 137) none
+    perm_x: rgb(140, 200, 95) none
+    owner: rgb(121, 218, 200) none
+    group: rgb(121, 218, 200) none
+    dates: rgb(178, 178, 178) none
+    directory: rgb(128, 160, 255) none Bold
+    exe: rgb(140, 200, 95) none
+    link: rgb(227, 199, 138) none
+    pruning: rgb(148, 148, 148) none Italic
+    preview_title: rgb(189, 189, 189) rgb(18, 18, 18)
+    preview: rgb(189, 189, 189) rgb(18, 18, 18)
+    preview_line_number: rgb(99, 99, 99) none
+    preview_separator: rgb(99, 99, 99) none
+    char_match: rgb(227, 199, 138) rgb(50, 52, 55) Bold Italic
+    content_match: rgb(227, 199, 138) rgb(50, 52, 55) Bold Italic
+    preview_match: rgb(227, 199, 138) rgb(50, 52, 55) Bold Italic
+    count: rgb(227, 199, 138) none
+    sparse: rgb(255, 84, 84) none
+    content_extract: rgb(255, 84, 84) none Italic
+    git_branch: rgb(222, 147, 95) none
+    git_insertions: rgb(222, 147, 95) none
+    git_deletions: rgb(222, 147, 95) none
+    git_status_current: rgb(222, 147, 95) none
+    git_status_modified: rgb(222, 147, 95) none
+    git_status_new: rgb(222, 147, 95) none Bold
+    git_status_ignored: rgb(222, 147, 95) none
+    git_status_conflicted: rgb(222, 147, 95) none
+    git_status_other: rgb(222, 147, 95) none
+    staging_area_title: rgb(222, 147, 95) none
+    flag_label: rgb(255, 84, 84) none
+    flag_value: rgb(255, 84, 84) none Bold
+    status_normal: none rgb(18, 18, 18)
+    status_italic: rgb(255, 84, 84) rgb(18, 18, 18) Italic
+    status_bold: rgb(255, 81, 137) rgb(18, 18, 18) Bold
+    status_ellipsis: rgb(255, 81, 137) rgb(18, 18, 18) Bold
+    status_error: rgb(8, 8, 8) rgb(255, 84, 84)
+    status_job: rgb(255, 81, 137) rgb(28, 28, 28)
+    status_code: rgb(255, 81, 137) rgb(18, 18, 18) Italic
+    mode_command_mark: rgb(255, 81, 137) rgb(18, 18, 18) Bold
+    help_paragraph: rgb(189, 189, 189) none
+    help_headers: rgb(255, 84, 84) none Bold
+    help_bold: rgb(222, 147, 95) none Bold
+    help_italic: rgb(227, 199, 138) none Italic
+    help_code: rgb(140, 200, 95) rgb(28, 28, 28)
+    help_table_border: rgb(99, 99, 99) none
+    hex_null: rgb(189, 189, 189) none
+    hex_ascii_graphic: rgb(222, 147, 95) none
+    hex_ascii_whitespace: rgb(140, 200, 95) none
+    hex_ascii_other: rgb(121, 218, 200) none
+    hex_non_ascii: rgb(255, 84, 84) none
+    file_error: rgb(255, 84, 84) none
+    purpose_normal: none none
+    purpose_italic: rgb(207, 135, 232) none Italic
+    purpose_bold: rgb(207, 135, 232) none Bold
+    purpose_ellipsis: none none
+    scrollbar_track: rgb(28, 28, 28) none
+    scrollbar_thumb: rgb(50, 52, 55) none
+    good_to_bad_0: rgb(140, 200, 95) none
+    good_to_bad_1: rgb(121, 218, 200) none
+    good_to_bad_2: rgb(121, 218, 200) none
+    good_to_bad_3: rgb(116, 178, 255) none
+    good_to_bad_4: rgb(116, 178, 255) none
+    good_to_bad_5: rgb(128, 160, 255) none
+    good_to_bad_6: rgb(174, 129, 255) none
+    good_to_bad_7: rgb(222, 147, 95) none
+    good_to_bad_8: rgb(255, 81, 137) none
+    good_to_bad_9: rgb(255, 84, 84) none
+}
