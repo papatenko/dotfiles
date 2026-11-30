@@ -67,10 +67,25 @@ command -v atuin &>/dev/null && eval "$(atuin init zsh --disable-up-arrow)"
 # broot's `br` launcher (keeps the shell in the folder you picked)
 [[ -f ~/.config/broot/launcher/bash/br ]] && source ~/.config/broot/launcher/bash/br
 
-# herdr hides the outer terminal, so tell broot it can draw real images in Ghostty
-if [[ -n $HERDR_ENV && -n $GHOSTTY_RESOURCES_DIR ]] && (( $+functions[br] )); then
+# br also takes zoxide keywords (`br wal`): cd to the best match, then open broot.
+# herdr hides the outer terminal, so tell broot it can draw real images in Ghostty.
+if (( $+functions[br] )); then
   functions -c br _br_launch
-  br() { TERM_PROGRAM=ghostty _br_launch "$@" }
+  br() {
+    local -a flags
+    while [[ $1 == -* ]]; do flags+=$1; shift; done
+    if (( $# )) && [[ ! -e $1 ]]; then
+      local dir
+      dir=$(zoxide query --exclude "$PWD" -- "$@") || return
+      cd -- "$dir" || return
+      set --
+    fi
+    if [[ -n $HERDR_ENV && -n $GHOSTTY_RESOURCES_DIR ]]; then
+      TERM_PROGRAM=ghostty _br_launch $flags "$@"
+    else
+      _br_launch $flags "$@"
+    fi
+  }
 fi
 
 # zoxide last: it wraps `cd`, and it warns if anything else initializes after it.
