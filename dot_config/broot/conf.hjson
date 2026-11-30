@@ -207,6 +207,9 @@ content_search_max_file_size: 10MB
 #
 enable_kitty_keyboard: false
 
+// Send image data inline: the default temp file method showed nothing here
+kitty_graphics_transmission: chunks
+
 ###############################################################
 # lines around matching line in filtered preview
 #
@@ -225,6 +228,13 @@ lines_after_match_in_preview: 1
 # Below are two examples that you may uncomment and adapt:
 #
 preview_transformers: [
+    // Shrink large pictures first: full-size 4K data did not render
+    {
+        input_extensions: [ "png", "jpg", "jpeg", "webp", "bmp", "tif", "tiff" ]
+        output_extension: png
+        mode: image
+        command: [ "magick", "{input-path}", "-auto-orient", "-resize", "1600x1600>", "{output-path}" ]
+    }
     // PDF first page as an image (poppler-utils)
     {
         input_extensions: [ "pdf" ]

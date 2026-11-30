@@ -12,3 +12,6 @@ enabled = true
 
 [ui]
 agent_panel_sort = "priority"
+
+[terminal]
+kitty_graphics = true
