@@ -81,7 +81,8 @@
     },
     "@openviking/opencode-plugin",
     "superpowers@git+https://github.com/obra/superpowers.git",
-    "{{ .chezmoi.homeDir }}/.config/opencode/plugins/chrome-devtools-v2"
+    "{{ .chezmoi.homeDir }}/.config/opencode/plugins/chrome-devtools-v2"{{ if or $fw (and (not $win) (eq (lower .chezmoi.hostname) "desktop-17l7tr0")) }},
+    "opencode-mobile-notifications"{{ end }}
   ],
   "lsp": true,
   "default_agent": "build",
