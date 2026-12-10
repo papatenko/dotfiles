@@ -1,25 +1,9 @@
 {
   "mcpServers": {
-{{ if and (eq .chezmoi.os "linux") (eq .chezmoi.hostname "framework") }}
-    "coolify": {
-      "command": "/bin/bash",
-      "args": [{{ printf "%s/.config/opencode/coolify-mcp.sh" .chezmoi.homeDir | toJson }}],
-      "disabled": false,
-      "env": {"COOLIFY_BASE_URL": "https://coolify.papatenko.org"}
-    },
-{{ end }}
     "notebooklm": {
       "args": [
         "-y",
         "notebooklm-mcp@latest"
-      ],
-      "command": "npx",
-      "disabled": false
-    },
-    "playwright": {
-      "args": [
-        "-y",
-        "@playwright/mcp@latest"
       ],
       "command": "npx",
       "disabled": false

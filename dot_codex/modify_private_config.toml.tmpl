@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 # Managed by chezmoi (dot_codex/modify_config.toml.tmpl).
 # Ensures the OpenViking + Composio plugin/marketplace registrations and
-# Playwright + Hister MCP registrations are
+# Hister MCP registration is
 # present in ~/.codex/config.toml
 # without touching projects (per-machine trust levels),
 # or any other existing content in the file.
 import re
 import sys
-import json
 
 try:
     import tomllib
@@ -77,28 +76,17 @@ if "pressable" not in current.get("mcp_servers", {}):
         "[mcp_servers.pressable]\n"
         'url = "https://mcp.pressable.com"\n'
     )
-if "playwright" not in current.get("mcp_servers", {}):
-    blocks.append(
-        "[mcp_servers.playwright]\n"
-        'command = "npx"\n'
-        'args = ["-y", "@playwright/mcp@latest"]\n'
-    )
 if "hister" not in current.get("mcp_servers", {}):
     blocks.append(
         "[mcp_servers.hister]\n"
         'url = "http://192.168.0.200:4433/mcp"\n'
     )
-{{ if and (eq .chezmoi.os "linux") (ne .chezmoi.hostname "hermes") }}
-if "coolify" not in current.get("mcp_servers", {}):
-    launcher = json.dumps({{ printf "%s/.config/opencode/coolify-mcp.sh" .chezmoi.homeDir | toJson }})
-    blocks.append(
-        "[mcp_servers.coolify]\n"
-        'command = "/bin/bash"\n'
-        f"args = [{launcher}]\n"
-        'env = { COOLIFY_BASE_URL = "https://coolify.papatenko.org" }\n'
-    )
-{{ end }}
 output = current_text
+output = re.sub(
+    r'(?ms)^\[mcp_servers\.(playwright|coolify|actual-budget)(?:\.[^\n\]]+)?\][^\n]*\n.*?(?=^\[|^# ---|^# >>>|\Z)',
+    "",
+    output,
+)
 {{ if and (ne .chezmoi.os "windows") (ne .chezmoi.hostname "hermes") }}
 # Own daemon name so a Browser Lab BU_CDP_URL session on "default" can't hijack it.
 BH_ENV = 'env = { BU_NAME = "brave" }\n'

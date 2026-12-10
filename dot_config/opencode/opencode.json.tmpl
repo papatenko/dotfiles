@@ -25,21 +25,6 @@
   "model": "opencode-omniroute/opencode/deepseek-v4-flash",
   "autoupdate": false,
   "mcp": {
-    "playwright": {
-      "type": "local",
-      "command": ["npx", "-y", "@playwright/mcp@latest"],
-      "enabled": true
-    },
-    "servers": {
-      "coolify": {
-        "type": "local",
-        "command": ["npx", "-y", "@masonator/coolify-mcp@latest"],
-        "environment": {
-          "COOLIFY_ACCESS_TOKEN": "{env:COOLIFY_ACCESS_TOKEN}",
-          "COOLIFY_BASE_URL": "http://192.168.0.201:8000"
-        }
-      }
-    },
     "composio": {
       "type": "remote",
       "url": "https://connect.composio.dev/mcp",
@@ -105,11 +90,6 @@
       "enabled": true
     },
 {{- end }}
-    "playwright": {
-      "type": "local",
-      "command": ["npx", "-y", "@playwright/mcp@latest"],
-      "enabled": true
-    },
     "browser-harness": {
       "type": "local",
       "command": ["browser-harness-mcp"],
@@ -124,16 +104,6 @@
         "pool": true,
         "environment": { "OPENCODE_BROWSER_RUNTIME": "auto-update" }
       }
-{{- if not $win }},
-      "coolify": {
-        "type": "local",
-        "command": ["/bin/bash", "{{ $home }}/.config/opencode/coolify-mcp.sh"],
-        "protocol": "legacy",
-        "environment": {
-          "COOLIFY_BASE_URL": "https://coolify.papatenko.org"
-        }
-      }
-{{- end }}
     },
     "composio": {
       "type": "remote",
@@ -187,11 +157,6 @@
       "command": [{{ if $win }}"{{ $home }}\\AppData\\Local\\openwebui-course-mcp-venv\\Scripts\\python.exe", "{{ $home }}\\Nextcloud2\\Projects\\code\\automation\\mcp\\openwebui-readonly-mcp\\clients\\windows\\windows_launcher.py"{{ else }}"{{ .chezmoi.homeDir }}/.local/bin/openwebui-kb-mcp"{{ end }}],
       "enabled": true,
       "timeout": 300000
-    },
-    "actual-budget": {
-      "type": "local",
-      "command": [{{ if $win }}"C:\\Windows\\System32\\wsl.exe", "-d", "Ubuntu", "-u", "dev", "--", "/home/dev/.local/bin/actual-budget-mcp"{{ else }}"{{ .chezmoi.homeDir }}/.local/bin/actual-budget-mcp"{{ end }}],
-      "enabled": true
     }
   },
   "instructions": [
