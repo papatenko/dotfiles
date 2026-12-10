@@ -144,11 +144,6 @@ if [ -d "$HOME/.composio" ]; then
   export PATH="$COMPOSIO_INSTALL_DIR:$PATH"
 fi
 
-# kimi-code
-if [ -d "$HOME/.kimi-code/bin" ]; then
-  export PATH="$HOME/.kimi-code/bin:$PATH"
-fi
-
 # Github Copilot
 export COPILOT_OTEL_ENABLED=true
 export COPILOT_OTEL_EXPORTER_TYPE=file
